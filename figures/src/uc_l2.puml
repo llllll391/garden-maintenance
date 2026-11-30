@@ -1,0 +1,21 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+actor "园林管理机构\n人员" as A1
+actor "养护班组长" as A2
+rectangle "城市园林绿化智慧养护系统" {
+  usecase "生成养护计划" as U1
+  usecase "派发养护工单" as U2
+  usecase "接单并组织作业" as U3
+  usecase "登记工时与物料" as U4
+  usecase "提交验收" as U5
+  usecase "验收与返工处理" as U6
+}
+A1 --> U1
+A1 --> U2
+A1 --> U6
+A2 --> U3
+A2 --> U4
+A2 --> U5
+U6 ..> U2 : <<include>> 返工派单
+@enduml

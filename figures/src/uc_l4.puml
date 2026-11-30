@@ -1,0 +1,21 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+actor "设施运维人员" as A1
+actor "园林管理机构\n人员" as A2
+rectangle "城市园林绿化智慧养护系统" {
+  usecase "生成灌溉建议" as U1
+  usecase "登记灌溉用水" as U2
+  usecase "周期巡检设施" as U3
+  usecase "故障转维修" as U4
+  usecase "用水量与再生水汇总" as U5
+  usecase "设施运行状态查看" as U6
+}
+A1 --> U1
+A1 --> U2
+A1 --> U3
+A1 --> U4
+A2 --> U5
+A2 --> U6
+U3 ..> U4 : <<extend>> 发现故障
+@enduml

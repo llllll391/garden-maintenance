@@ -1,0 +1,21 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+actor "公众用户" as A1
+actor "园林管理机构\n人员" as A2
+rectangle "城市园林绿化智慧养护系统" {
+  usecase "提交认养申请" as U1
+  usecase "查询认养项目" as U2
+  usecase "提交公众反馈" as U3
+  usecase "审核认养申请" as U4
+  usecase "签订协议并公示" as U5
+  usecase "派发与办结反馈" as U6
+}
+A1 --> U1
+A1 --> U2
+A1 --> U3
+A2 --> U4
+A2 --> U5
+A2 --> U6
+U1 ..> U5 : <<include>> 审核通过后签约
+@enduml

@@ -1,0 +1,34 @@
+erDiagram
+    绿地 ||--o{ 监测记录 : "发生 1:N"
+    病虫害种类 ||--o{ 监测记录 : "监测 1:N"
+    植物种类 ||--o{ 监测记录 : "寄主 1:N"
+    监测记录 ||--o{ 防治作业 : "依据 1:N"
+    药剂 ||--o{ 防治作业 : "使用 1:N（化学防治）"
+
+    监测记录 {
+        string 记录编号 PK
+        string 绿地编号 FK
+        string 病虫害编号 FK
+        decimal 发生面积
+        string 危害程度
+        datetime 监测时间
+    }
+    防治作业 {
+        string 防治编号 PK
+        string 监测编号 FK
+        string 防治方式
+        string 药剂编号 FK
+        decimal 用药量
+        string 效果评价
+    }
+    药剂 {
+        string 药剂编号 PK
+        string 药剂名称
+        int 安全间隔期
+    }
+    病虫害种类 {
+        string 病虫害编号 PK
+        string 名称
+        string 寄主植物
+        string 危害等级
+    }

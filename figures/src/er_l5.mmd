@@ -1,0 +1,32 @@
+erDiagram
+    认养申请 ||--o| 认养协议 : "签订 1:1"
+    认养协议 ||--o{ 履约记录 : "产生 1:N"
+    用户 ||--o{ 公众反馈 : "处理 1:N"
+
+    认养申请 {
+        string 申请编号 PK
+        string 申请人
+        string 对象类型
+        string 对象编号
+        decimal 认养金额
+        string 审核状态
+    }
+    认养协议 {
+        string 协议编号 PK
+        string 申请编号 FK
+        decimal 协议金额
+        string 履约周期
+        string 公示状态
+    }
+    履约记录 {
+        string 履约编号 PK
+        string 协议编号 FK
+        int 履约期次
+        string 履约方式
+    }
+    公众反馈 {
+        string 反馈编号 PK
+        string 反馈类型
+        string 处理状态
+        string 回复内容
+    }

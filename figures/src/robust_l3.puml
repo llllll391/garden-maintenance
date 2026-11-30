@@ -1,0 +1,26 @@
+@startuml
+skinparam packageStyle rectangle
+actor "植保技术员" as A1
+actor "养护班组长" as A2
+boundary "监测上报界面" as B1
+control "监测控制器" as C1
+entity "监测记录表\npest_monitor" as E1
+entity "病虫害字典\npest_category" as E2
+boundary "防治登记界面" as B2
+control "防治控制器" as C2
+entity "防治作业表\npest_control" as E3
+entity "药剂表\npesticide" as E4
+boundary "效果复核界面" as B3
+control "预警控制器" as C3
+A1 --> B1
+B1 --> C1
+C1 --> E1
+C1 --> E2
+A1 --> B2
+B2 --> C2
+C2 --> E3
+C2 --> E4
+A2 --> B3
+B3 --> C3
+C3 --> E1
+@enduml

@@ -1,0 +1,39 @@
+erDiagram
+    养护单位 ||--o{ 绿地 : "养护 1:N"
+    绿地 ||--o{ 古树名木 : "包含 1:N（古树绿地可空）"
+    绿地 ||--o{ 植物配置 : "配置 1:N"
+    植物种类 ||--o{ 植物配置 : "属于 1:N"
+
+    养护单位 {
+        string 单位编号 PK
+        string 单位名称
+        string 联系人
+    }
+    绿地 {
+        string 绿地编号 PK
+        string 绿地名称
+        string 绿地类型
+        decimal 面积
+        string 养护等级
+        string 养护单位编号 FK
+    }
+    古树名木 {
+        string 古树编号 PK
+        string 树种名称
+        int 树龄
+        string 保护等级
+        string 生长状况
+        string 绿地编号 FK
+    }
+    植物配置 {
+        string 配置编号 PK
+        string 绿地编号 FK
+        string 植物种类编号 FK
+        int 种植数量
+        decimal 种植面积
+    }
+    植物种类 {
+        string 种类编号 PK
+        string 种类名称
+        string 科属
+    }

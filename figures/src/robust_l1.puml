@@ -1,0 +1,26 @@
+@startuml
+skinparam packageStyle rectangle
+actor "绿地资源管理员" as A
+boundary "绿地普查\n建档界面" as B1
+control "绿地档案\n控制器" as C1
+entity "绿地表\ngreen_space" as E1
+entity "养护单位表\nmaintain_org" as E2
+boundary "古树登记\n界面" as B2
+control "古树复壮\n控制器" as C2
+entity "古树名木表\nancient_tree" as E3
+entity "植物配置表\nplant_config" as E4
+boundary "资源台账\n报表界面" as B3
+control "台账生成\n控制器" as C3
+A --> B1
+B1 --> C1
+C1 --> E1
+C1 --> E2
+A --> B2
+B2 --> C2
+C2 --> E3
+C2 --> E4
+A --> B3
+B3 --> C3
+C3 --> E1
+C3 --> E3
+@enduml

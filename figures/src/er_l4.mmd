@@ -1,0 +1,27 @@
+erDiagram
+    绿地 ||--o{ 灌溉设施 : "布设 1:N"
+    灌溉设施 ||--o{ 灌溉记录 : "产生 1:N"
+    灌溉设施 ||--o{ 巡检维修记录 : "巡检 1:N"
+    用户 ||--o{ 灌溉记录 : "执行 1:N"
+
+    灌溉设施 {
+        string 设施编号 PK
+        string 绿地编号 FK
+        string 设施类型
+        decimal 覆盖面积
+        string 运行状态
+    }
+    灌溉记录 {
+        string 记录编号 PK
+        string 设施编号 FK
+        datetime 灌溉开始时间
+        decimal 用水量
+        string 水源类型
+    }
+    巡检维修记录 {
+        string 巡检编号 PK
+        string 设施编号 FK
+        string 发现问题
+        string 处理方式
+        decimal 维修费用
+    }

@@ -1,0 +1,22 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+actor "绿地资源\n管理员" as A1
+actor "系统管理员" as A2
+rectangle "城市园林绿化智慧养护系统" {
+  usecase "绿地普查建档" as U1
+  usecase "古树名木登记" as U2
+  usecase "植物配置维护" as U3
+  usecase "古树复壮登记" as U4
+  usecase "年度资源台账生成" as U5
+  usecase "基础字典维护" as U6
+}
+A1 --> U1
+A1 --> U2
+A1 --> U3
+A1 --> U4
+A1 --> U5
+A2 --> U5
+A2 --> U6
+@enduml

@@ -1,0 +1,21 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+actor "植保技术员" as A1
+actor "养护班组长" as A2
+rectangle "城市园林绿化智慧养护系统" {
+  usecase "上报监测记录" as U1
+  usecase "危害程度预警" as U2
+  usecase "制定防治方案" as U3
+  usecase "登记药剂与作业" as U4
+  usecase "复核防治效果" as U5
+  usecase "执行防治作业" as U6
+}
+A1 --> U1
+A1 --> U2
+A1 --> U3
+A1 --> U4
+A1 --> U5
+A2 --> U6
+U1 ..> U2 : <<extend>> 重度
+@enduml

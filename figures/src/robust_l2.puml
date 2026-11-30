@@ -1,0 +1,26 @@
+@startuml
+skinparam packageStyle rectangle
+actor "园林管理机构人员" as A1
+actor "养护班组长" as A2
+boundary "派单界面" as B1
+control "派单控制器" as C1
+entity "养护计划表\nmaintain_plan" as E1
+entity "工单表\nwork_order" as E2
+boundary "作业登记界面" as B2
+control "作业控制器" as C2
+entity "作业记录表\nwork_record" as E3
+entity "物料消耗表\nmaterial_consume" as E4
+boundary "验收界面" as B3
+control "验收与返工\n控制器" as C3
+A1 --> B1
+B1 --> C1
+C1 --> E1
+C1 --> E2
+A2 --> B2
+B2 --> C2
+C2 --> E3
+C2 --> E4
+A1 --> B3
+B3 --> C3
+C3 --> E2
+@enduml

@@ -1,0 +1,26 @@
+@startuml
+skinparam packageStyle rectangle
+actor "公众用户" as A1
+actor "园林管理机构人员" as A2
+boundary "认养申请界面" as B1
+control "认养控制器" as C1
+entity "认养申请表\nadopt_apply" as E1
+entity "认养协议表\nadopt_agreement" as E2
+boundary "履约登记界面" as B2
+control "履约控制器" as C2
+entity "履约记录表\nperform_record" as E3
+boundary "公众反馈界面" as B3
+control "反馈派发控制器" as C3
+entity "公众反馈表\npublic_feedback" as E4
+A1 --> B1
+B1 --> C1
+C1 --> E1
+C1 --> E2
+A2 --> B2
+B2 --> C2
+C2 --> E3
+C2 --> E2
+A1 --> B3
+B3 --> C3
+C3 --> E4
+@enduml

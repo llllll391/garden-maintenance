@@ -1,0 +1,25 @@
+@startuml
+skinparam packageStyle rectangle
+actor "设施运维人员" as A1
+actor "园林管理机构人员" as A2
+boundary "灌溉登记界面" as B1
+control "灌溉控制器" as C1
+entity "灌溉记录表\nirrigation_record" as E1
+entity "设施表\nirrigation_facility" as E2
+boundary "巡检登记界面" as B2
+control "巡检与故障\n控制器" as C2
+entity "巡检记录表\nfacility_inspect" as E3
+boundary "用水汇总\n报表界面" as B3
+control "用水统计控制器" as C3
+A1 --> B1
+B1 --> C1
+C1 --> E1
+C1 --> E2
+A1 --> B2
+B2 --> C2
+C2 --> E3
+C2 --> E2
+A2 --> B3
+B3 --> C3
+C3 --> E1
+@enduml

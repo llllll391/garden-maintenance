@@ -1,0 +1,42 @@
+erDiagram
+    养护计划 ||--o{ 养护工单 : "生成 1:N"
+    绿地 ||--o{ 养护工单 : "归属 1:N"
+    班组 ||--o{ 养护工单 : "承接 1:N"
+    养护工单 ||--o{ 作业记录 : "填报 1:N"
+    作业记录 ||--o{ 物料消耗 : "消耗 1:N"
+    物料 ||--o{ 物料消耗 : "出库 1:N"
+    养护工单 ||--o{ 养护工单 : "返工 1:N"
+
+    养护计划 {
+        string 计划编号 PK
+        string 绿地编号 FK
+        string 养护项目
+        string 计划周期
+    }
+    养护工单 {
+        string 工单编号 PK
+        string 计划编号 FK
+        string 绿地编号 FK
+        string 作业类型
+        string 工单状态
+        string 原工单编号 FK
+        int 返工序号
+    }
+    作业记录 {
+        string 记录编号 PK
+        string 工单编号 FK
+        string 作业人员
+        decimal 投入工时
+    }
+    物料消耗 {
+        int 明细编号 PK
+        string 记录编号 FK
+        string 物料编号 FK
+        decimal 领用数量
+        decimal 金额
+    }
+    物料 {
+        string 物料编号 PK
+        string 物料名称
+        decimal 库存量
+    }

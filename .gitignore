@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.local
+.env
+.DS_Store
+*.tmp
+~$*
